@@ -3,6 +3,17 @@
 All notable changes to this repository. The repository grows in tagged
 increments; this file is the map.
 
+## v0.4.0 — 2026-11-23
+
+- `docs/decisions` grows: DR-0004 (deny-by-default egress — the new call
+  is the event that triggers review, at the moment it matters) and
+  DR-0005 (the pull request IS the change-approval mechanism; a single
+  gate that approves the exact bytes that ship has no gap).
+- `tools/check_decisions.py`: the decision gate — five fields, a REAL
+  Alternative (the field that carries the thinking is the field that
+  rots first), statuses from the fixed set, resolvable superseded
+  pointers. Negative-tested: a memo fails.
+
 ## v0.3.0 — 2026-11-16
 
 - `runbooks/`: the template (verification-shaped, doctor-enforced
