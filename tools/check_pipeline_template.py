@@ -68,8 +68,9 @@ def check(path: str) -> list:
     # Walk the PARSED steps, never str(dict): the stringified form renders
     # `uses':` with a quote before the colon, a uses-regex matches nothing,
     # and the pin check goes quietly blind. Found the hard way, 2026-11-16:
-    # a 42-character typo'd SHA passed this gate because the gate never
-    # actually looked at a single action.
+    # a 43-character typo'd SHA passed this gate because the gate never
+    # actually looked at a single action. (First written as 42: the length
+    # check that measured it subtracted 17 for a 16-character prefix.)
     uses = []
     for j in jobs.values():
         if not isinstance(j, dict):
