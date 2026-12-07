@@ -16,3 +16,6 @@
   upstream cannot change what we run.
 - Consequence: dependency updates are manual — read the diff, move the
   SHA. That is the honest price of a supply chain you can explain.
+- Evidence: self — the workflow-audit job in this repository's own CI.
+  A git repository has no runtime telemetry to query; its runtime IS its
+  pipeline, and the pipeline audits itself.

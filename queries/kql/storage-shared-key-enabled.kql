@@ -1,0 +1,13 @@
+// name: storage-shared-key-enabled
+// evidences: DR-0001
+// cadence: weekly
+// source: Azure Resource Graph, management-group scope
+// hit: a storage account where the 512-bit master key still authenticates
+//   requests - it missed the module, or someone reopened the door; both are
+//   exactly the finding DR-0001 exists to prevent, and both are one row
+Resources
+| where type =~ "microsoft.storage/storageaccounts"
+| extend sharedKey = tobool(parse_json(properties).allowSharedKeyAccess)
+| where sharedKey == true
+| project subscriptionId, resourceGroup, name
+| order by name asc

@@ -1,0 +1,6 @@
+# name: f7-unbalanced
+# evidences: runbooks/TEMPLATE.md
+# cadence: continuous
+# hit: a deliberately broken fixture - the expression parentheses do not
+#   balance, and an expression that cannot parse cannot page anyone
+sum(kube_node_status_condition{condition="Ready", status="true"}

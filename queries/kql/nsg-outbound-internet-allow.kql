@@ -1,0 +1,22 @@
+// name: nsg-outbound-internet-allow
+// evidences: DR-0004
+// cadence: weekly
+// source: Azure Resource Graph, management-group scope
+// hit: an outbound rule granting Internet or anywhere to a subnet that was
+//   supposed to be default-deny - Azure puts AllowInternetOutbound in every
+//   new NSG, so each row is either that default surviving or an egress
+//   nobody reviewed at the moment it was added, which is the moment
+//   deny-by-default exists to force
+Resources
+| where type =~ "microsoft.network/networksecuritygroups"
+| mv-expand rule = parse_json(properties).securityRules
+| extend direction = tostring(rule.properties.direction),
+    access = tostring(rule.properties.access),
+    destination = tostring(rule.properties.destinationAddressPrefix),
+    port = tostring(rule.properties.destinationPortRange),
+    ruleName = tostring(parse_json(tostring(rule)).name)
+| where direction =~ "Outbound" and access =~ "Allow"
+| where destination in ("Internet", "*")
+| project subscriptionId, resourceGroup, nsg = name, ruleName,
+    destination, port
+| order by nsg asc, ruleName asc

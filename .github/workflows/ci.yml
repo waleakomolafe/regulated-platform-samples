@@ -57,6 +57,24 @@ jobs:
       - name: Decision-record gate
         run: python tools/check_decisions.py
 
+  queries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Evidence-pack gate
+        run: python tools/check_queries.py
+      - name: The gate must be able to fail
+        run: |
+          python tools/check_queries.py tests/fixtures/queries-broken
+          code=$?
+          if [ "$code" -ne 1 ]; then
+            echo "gate accepted the broken fixtures (exit $code) - a gate that cannot fail protects nothing"
+            exit 1
+          fi
+
   workflow-audit:
     runs-on: ubuntu-latest
     steps:

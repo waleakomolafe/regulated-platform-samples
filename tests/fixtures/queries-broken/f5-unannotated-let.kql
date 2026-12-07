@@ -1,0 +1,9 @@
+// name: f5-unannotated-let
+// evidences: DR-0001
+// cadence: weekly
+// hit: a deliberately broken fixture - it binds a parameter with no note,
+//   and a parameter without a note is a query nobody dares edit
+let threshold = 1;
+Resources
+| where type =~ "microsoft.storage/storageaccounts"
+| project name

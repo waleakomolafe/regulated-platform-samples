@@ -26,3 +26,6 @@
   incident record linking both. Slower than a push to main, faster than
   every CAB process this author has sat in, and auditable in a way
   neither is.
+- Evidence: queries/kql/prod-change-outside-pipeline.kql — the
+  administrative write whose caller is not the pipeline identity is the
+  change that skipped its approval; this query is the decision's tripwire.

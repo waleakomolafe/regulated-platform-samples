@@ -19,7 +19,7 @@ that never changes proves nothing about how it is maintained.
 | `docs/decisions` | **v0.4** | five records in the fixed format — the reasoning auditors actually ask for — gated by tools/check_decisions.py (no record without a real Alternative) |
 | `pipeline/` | **v0.2** | the regulated-deploy template: approval via environments, OIDC federation, change evidence as artifacts — audited by its own structural gate |
 | `runbooks/` | **v0.3** | the template (verification-shaped) + a worked example — restore a deleted blob — validated by [runbook-doctor](https://github.com/waleakomolafe/runbook-doctor) |
-| `queries/` | planned v0.5 | KQL / PromQL pack, each query annotated with the control it evidences |
+| `queries/` | **v0.5** | the evidence pack: KQL (Resource Graph, AzureActivity) and PromQL, each annotated with the control it evidences — gated by tools/check_queries.py (a decision without a query is an opinion) |
 
 ## The financial-services framing
 
@@ -37,7 +37,9 @@ Everything here is written the way regulated work is written:
 ## Validation
 
 CI runs on every push: `terraform fmt -check` and `terraform validate` on
-every module, markdown checks, and the workflows are audited by
+every module, markdown checks, the evidence-pack gate (which then refuses
+its own broken fixtures — a gate that cannot fail protects nothing), and
+the workflows are audited by
 [pipeline-sentinel](https://github.com/waleakomolafe/pipeline-sentinel) —
 the same auditor described in `docs/decisions/0002`.
 

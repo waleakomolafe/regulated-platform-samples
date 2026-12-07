@@ -24,3 +24,7 @@
   needs up front, which is work teams did not have to do on a flat
   network. That cost is the point: it converts an invisible property of
   the estate into a reviewed, versioned artifact.
+- Evidence: queries/kql/storage-public-network-access.kql,
+  queries/kql/nsg-outbound-internet-allow.kql — the flat network this
+  decision forbids, if it ever grows back, grows back as rows in these
+  two queries.

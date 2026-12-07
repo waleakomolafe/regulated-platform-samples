@@ -1,0 +1,7 @@
+// name: f1-missing-cadence
+// evidences: DR-0001
+// hit: a deliberately broken fixture - this one is missing its cadence line
+//   entirely so the gate must refuse it for that and nothing else
+Resources
+| where type =~ "microsoft.storage/storageaccounts"
+| project name

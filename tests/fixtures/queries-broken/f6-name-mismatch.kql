@@ -1,0 +1,8 @@
+// name: totally-different-name
+// evidences: DR-0001
+// cadence: weekly
+// hit: a deliberately broken fixture - the annotated name does not match
+//   the file stem, which is how query files drift from their receipts
+Resources
+| where type =~ "microsoft.storage/storageaccounts"
+| project name

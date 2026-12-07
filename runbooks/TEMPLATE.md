@@ -15,6 +15,10 @@ Structure rules (the doctor in CI enforces what it can):
    path, or the runbook admits there is no rollback — in writing.
 4. Variables used in commands are defined in the Variables section —
    the doctor flags a `$VAR` that appears exactly once and nowhere else.
+5. The section that opens the runbook names the signal — the thing that
+   paged you, not a command that lists state. Stock signals live in the
+   evidence pack, `queries/README.md`; name one, or name the metric, or
+   admit in writing that detection is manual.
 
 Copy this file per runbook; do not link to it from fifty runbooks, because
 a template nobody edits rots into a claim.

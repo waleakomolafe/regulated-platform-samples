@@ -17,3 +17,6 @@
   agents, ancient SDK patterns) must move to Entra auth first. That cost
   is paid once per tool, at adoption, in code review — where it is
   visible — instead of continuously, at audit time, where it is not.
+- Evidence: queries/kql/storage-shared-key-enabled.kql — the account that
+  shows up here has a key that can leak; the module's whole point is that
+  this query returns nothing, forever.

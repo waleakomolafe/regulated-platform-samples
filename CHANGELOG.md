@@ -3,6 +3,31 @@
 All notable changes to this repository. The repository grows in tagged
 increments; this file is the map.
 
+## v0.5.0 — 2026-12-07
+
+- `queries/`: the evidence pack — 5 KQL (3 against Azure Resource Graph,
+  two of those for egress, and 2 against the AzureActivity table) and 2
+  PromQL (stock kube-state-metrics / kubelet signals), each annotated
+  with name, evidences, cadence, hit, param. The annotation is the
+  contract that lets an auditor go from a runtime row back to the
+  decision that forbids it.
+- Decision records now name their runtime evidence: DR-0001, DR-0003,
+  DR-0004 (twice) and DR-0005 carry `- Evidence:` pointers into the
+  pack, and the gate checks the query points back. DR-0002 declares
+  `Evidence: self` — a git repository's runtime is its own pipeline.
+- `tools/check_queries.py`: the gate — field format, real hit lines
+  (a query whose hit cannot say what a result MEANS is a decoration),
+  resolvable pointers, let/param symmetry, stub refusal, and reverse
+  coverage (a decision without a query is an opinion). Its first local
+  run caught two bugs in the gate itself: a PromQL rule that rejected
+  bare-metric expressions, and comma-splitting that read the Evidence
+  prose as phantom paths ("forever.", "grows"). Both fixed before push.
+- Runbook template rule 5: the section that opens a runbook names the
+  signal; the stock signals live in the evidence pack.
+- CI: a `queries` job runs the gate and then feeds it
+  `tests/fixtures/queries-broken` — 8 broken files, one finding each —
+  because a gate that cannot fail protects nothing.
+
 ## v0.4.0 — 2026-11-23
 
 - `docs/decisions` grows: DR-0004 (deny-by-default egress — the new call

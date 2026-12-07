@@ -1,0 +1,7 @@
+// name: f2-hit-too-short
+// evidences: DR-0001
+// cadence: weekly
+// hit: bad thing
+Resources
+| where type =~ "microsoft.storage/storageaccounts"
+| project name

@@ -1,0 +1,6 @@
+# name: f8-dead-link-evidence
+# evidences: runbooks/nope.md
+# cadence: continuous
+# hit: a deliberately broken fixture - it claims to evidence a file that
+#   does not exist anywhere in this repository
+(kubelet_volume_stats_available_bytes / kubelet_volume_stats_capacity_bytes) < 0.15

@@ -24,3 +24,6 @@
   of setup that removes a permanent class of incident. And any future
   pipeline that stores a cloud secret now has a decision record to argue
   against.
+- Evidence: queries/kql/pipeline-changes-arrive-as-federated-identity.kql —
+  every week the activity log shows the federated identity carrying the
+  deploys is a week no stored secret was needed to.

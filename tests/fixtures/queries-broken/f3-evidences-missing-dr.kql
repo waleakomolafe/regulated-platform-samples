@@ -1,0 +1,8 @@
+// name: f3-evidences-missing-dr
+// evidences: DR-9999
+// cadence: weekly
+// hit: a deliberately broken fixture - the record it claims to evidence
+//   does not exist in this repository and the gate must say so
+Resources
+| where type =~ "microsoft.storage/storageaccounts"
+| project name

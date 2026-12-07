@@ -1,0 +1,8 @@
+# name: node-not-ready
+# evidences: runbooks/TEMPLATE.md
+# cadence: continuous
+# source: kube-state-metrics (stock on any AKS cluster with kube-prometheus-stack)
+# hit: a node whose Ready condition is not true - the estate is shrinking
+#   under the incident before anything inside it has failed; this is the
+#   kind of signal a runbook's Detection section must be able to name
+kube_node_status_condition{condition="Ready", status="true"} == 0

@@ -1,0 +1,7 @@
+// name: f4-stub-query
+// evidences: DR-0001
+// cadence: weekly
+// hit: a deliberately broken fixture - the body is a single stage, and a
+//   query with one stage is a fragment, not evidence
+Resources
+| project name

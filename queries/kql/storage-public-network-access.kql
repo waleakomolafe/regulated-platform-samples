@@ -1,0 +1,13 @@
+// name: storage-public-network-access
+// evidences: DR-0004
+// cadence: weekly
+// source: Azure Resource Graph, management-group scope
+// hit: an account reachable from the public network - the module ships it
+//   private-only by construction, so a row here is a change that bypassed
+//   the module, which means a change that bypassed its review
+Resources
+| where type =~ "microsoft.storage/storageaccounts"
+| extend publicAccess = tostring(parse_json(properties).publicNetworkAccess)
+| where publicAccess =~ "Enabled"
+| project subscriptionId, resourceGroup, name, publicAccess
+| order by name asc

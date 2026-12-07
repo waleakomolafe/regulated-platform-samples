@@ -1,0 +1,18 @@
+// name: pipeline-changes-arrive-as-federated-identity
+// evidences: DR-0003
+// cadence: weekly
+// source: Log Analytics, AzureActivity table (activity log sent to a workspace)
+// hit: zero rows in a week that had deploys - federation stopped carrying
+//   the pipeline and something stored a secret to keep it moving; run this
+//   the week after the last stored cloud secret is deleted, then every
+//   week: non-empty rows are the receipt that no secret is needed
+// param: pipelineIdentity - display name of the federated app; the whole
+//   point of DR-0003 is that this identity authenticates with no secret
+let pipelineIdentity = "app-regulated-deploy";
+AzureActivity
+| where TimeGenerated > ago(7d)
+| where CategoryValue =~ "Administrative"
+| where Caller =~ pipelineIdentity
+| summarize deploys = count(), resourcesTouched = dcount(ResourceId)
+    by bin(TimeGenerated, 1d)
+| order by TimeGenerated asc
