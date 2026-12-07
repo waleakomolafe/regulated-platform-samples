@@ -26,7 +26,11 @@ increments; this file is the map.
   signal; the stock signals live in the evidence pack.
 - CI: a `queries` job runs the gate and then feeds it
   `tests/fixtures/queries-broken` — 8 broken files, one finding each —
-  because a gate that cannot fail protects nothing.
+  because a gate that cannot fail protects nothing. The negative-proof
+  step failed its own first run (GitHub shells with `bash -e`, so the
+  gate's designed exit 1 killed the step before the assertion could read
+  it); caught by the red X on the tag, fixed with `|| code=$?` in the
+  same increment.
 
 ## v0.4.0 — 2026-11-23
 

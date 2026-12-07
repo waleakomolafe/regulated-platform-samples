@@ -68,12 +68,13 @@ jobs:
         run: python tools/check_queries.py
       - name: The gate must be able to fail
         run: |
-          python tools/check_queries.py tests/fixtures/queries-broken
-          code=$?
+          code=0
+          python tools/check_queries.py tests/fixtures/queries-broken || code=$?
           if [ "$code" -ne 1 ]; then
             echo "gate accepted the broken fixtures (exit $code) - a gate that cannot fail protects nothing"
             exit 1
           fi
+          echo "gate refused the 8 broken fixtures exactly as designed (exit 1)"
 
   workflow-audit:
     runs-on: ubuntu-latest
