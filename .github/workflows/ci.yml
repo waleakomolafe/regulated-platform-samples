@@ -76,6 +76,30 @@ jobs:
           fi
           echo "gate refused the 8 broken fixtures exactly as designed (exit 1)"
 
+  incidents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Incident-record gate
+        run: python tools/check_incidents.py
+      - name: The gate must be able to fail
+        run: |
+          total=0
+          for fixture in tests/fixtures/incidents-broken/*.md; do
+            code=0
+            out=$(python tools/check_incidents.py "$fixture") || code=$?
+            n=$(printf '%s\n' "$out" | grep -c '^FAIL ' || true)
+            if [ "$code" -ne 1 ] || [ "$n" -ne 1 ]; then
+              echo "$fixture: exit $code, $n findings - a fixture is one defect, so it must fail for exactly one reason"
+              exit 1
+            fi
+            total=$((total + n))
+          done
+          echo "gate refused the $total broken fixtures, one finding each"
+
   workflow-audit:
     runs-on: ubuntu-latest
     steps:

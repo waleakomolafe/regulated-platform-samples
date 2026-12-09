@@ -3,6 +3,33 @@
 All notable changes to this repository. The repository grows in tagged
 increments; this file is the map.
 
+## v0.6.0 — 2026-12-09
+
+- `incidents/`: the postmortem as a record of evidence — a template, a
+  worked example (a settlement extract 47 minutes late; labelled as
+  illustrative, because the format is the deliverable and an invented
+  incident must never read as a real one), and a README listing what the
+  gate refuses and why.
+- `tools/check_incidents.py`: the gate. Eight header fields and four
+  sections; severity as a consequence, not a label; the three times in
+  order; every number in Impact under a source; a sourced, ordered, UTC
+  timeline that starts before detection; at least two contributing
+  factors and no "human error"; action items with an owner, a date, a
+  status and a verifier. An open item past its due date fails the gate,
+  and so does a closed record with an open item. An emergency change is
+  named as a pull request, so the late review DR-0005 allows is findable.
+- DR-0006: an incident record is a record of evidence (Evidence: self).
+  The README gains the incidents row and counts six decision records.
+- The negative proof is stricter here than in the evidence-pack job: the
+  gate must fail on each broken copy AND fail for exactly one reason,
+  because CI counts the findings per fixture. Eighteen broken copies in
+  `tests/fixtures/incidents-broken/`, regenerated from the worked
+  example by `tests/make_incident_fixtures.py`. The first run found one
+  copy carrying two defects: a comma in the Emergency PRs field made two
+  entries of one. The gate was right to report two; the fixture was
+  wrong to contain two.
+- CI: an `incidents` job, the seventh.
+
 ## v0.5.0 — 2026-12-07
 
 - `queries/`: the evidence pack — 5 KQL (3 against Azure Resource Graph,
@@ -79,11 +106,13 @@ First increment.
 
 ## Planned
 
-- v0.2 — `pipeline/`: reusable YAML template with approval gates,
-  environments, OIDC federation, and the evidence a change process needs.
-- v0.3 — `runbooks/`: skeleton + one worked example, validated by
-  runbook-doctor in CI.
-- v0.4 — `docs/decisions` grows: OIDC over stored secrets, deny-by-default
-  egress, change approval via pull request instead of a CAB ticket.
-- v0.5 — `queries/`: KQL and PromQL pack, each query annotated with the
-  control it evidences.
+Candidates, in no fixed order. The next increment is whichever the evidence
+from GitHub and LinkedIn points at first; each one is a format, a worked
+example and a gate, like the ones before it.
+
+- `controls/` — a map from each decision and each query to the control
+  pattern it demonstrates. No certification is claimed anywhere in it.
+- `access/` — standing production access as a reviewable record: every
+  role assignment listed by a query, reviewed on a date, or a finding.
+- `drills/` — recovery drills as records with measured durations, so a
+  restore time is a number that was observed and not one that was agreed.

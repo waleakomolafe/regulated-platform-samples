@@ -6,7 +6,8 @@ craft the way it is actually practiced under a regulator: controls carried
 inside the artifact, not bolted on by a document nobody opens.
 
 The repository grows. Roughly one increment per week: a module, a pipeline
-template, a runbook, a set of decision records, a query pack. Each
+template, a runbook, a set of decision records, a query pack, an incident
+record. Each
 increment is tagged, logged in the CHANGELOG, and validated in CI. The
 history is the point — platform engineering is continuous, and a sample
 that never changes proves nothing about how it is maintained.
@@ -16,10 +17,11 @@ that never changes proves nothing about how it is maintained.
 | artifact | status | the control it demonstrates |
 |---|---|---|
 | `terraform/modules/secure-storage` | **v0.1** | governance carried inside the module: private-only, Entra-only auth, versioning, TLS floor, mandatory tags with validation |
-| `docs/decisions` | **v0.4** | five records in the fixed format — the reasoning auditors actually ask for — gated by tools/check_decisions.py (no record without a real Alternative) |
+| `docs/decisions` | **v0.6** | six records in the fixed format — the reasoning auditors actually ask for — gated by tools/check_decisions.py (no record without a real Alternative) |
 | `pipeline/` | **v0.2** | the regulated-deploy template: approval via environments, OIDC federation, change evidence as artifacts — audited by its own structural gate |
 | `runbooks/` | **v0.3** | the template (verification-shaped) + a worked example — restore a deleted blob — validated by [runbook-doctor](https://github.com/waleakomolafe/runbook-doctor) |
 | `queries/` | **v0.5** | the evidence pack: KQL (Resource Graph, AzureActivity) and PromQL, each annotated with the control it evidences — gated by tools/check_queries.py (a decision without a query is an opinion) |
+| `incidents/` | **v0.6** | the postmortem as a record of evidence: the template + a worked example — gated by tools/check_incidents.py (a number without a source is a guess; an action without an owner, a date and a verifier is a wish) |
 
 ## The financial-services framing
 
@@ -37,9 +39,9 @@ Everything here is written the way regulated work is written:
 ## Validation
 
 CI runs on every push: `terraform fmt -check` and `terraform validate` on
-every module, markdown checks, the evidence-pack gate (which then refuses
-its own broken fixtures — a gate that cannot fail protects nothing), and
-the workflows are audited by
+every module, markdown checks, the evidence-pack gate and the
+incident-record gate (each of which then refuses its own broken fixtures —
+a gate that cannot fail protects nothing), and the workflows are audited by
 [pipeline-sentinel](https://github.com/waleakomolafe/pipeline-sentinel) —
 the same auditor described in `docs/decisions/0002`.
 
