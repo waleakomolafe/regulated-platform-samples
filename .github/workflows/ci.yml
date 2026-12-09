@@ -84,14 +84,16 @@ jobs:
         with:
           python-version: "3.12"
       - name: Incident-record gate
-        run: python tools/check_incidents.py
+        run: |
+          pip install git+https://github.com/waleakomolafe/incident-doctor@v0.1.0
+          incident-doctor incidents/ --root .
       - name: The gate must be able to fail
         run: |
           total=0
           for fixture in tests/fixtures/incidents-broken/*.md; do
             code=0
-            out=$(python tools/check_incidents.py "$fixture") || code=$?
-            n=$(printf '%s\n' "$out" | grep -c '^FAIL ' || true)
+            out=$(incident-doctor --format json "$fixture" --root .) || code=$?
+            n=$(printf '%s' "$out" | python -c "import json, sys; print(len(json.load(sys.stdin)['findings']))")
             if [ "$code" -ne 1 ] || [ "$n" -ne 1 ]; then
               echo "$fixture: exit $code, $n findings - a fixture is one defect, so it must fail for exactly one reason"
               exit 1

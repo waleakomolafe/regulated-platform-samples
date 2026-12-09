@@ -15,7 +15,7 @@ record that closes over an open action item is a closure nobody can check.
 
 ## What the gate refuses
 
-`python tools/check_incidents.py` — run in CI on every push, on every record,
+`incident-doctor incidents/ --root .` — run in CI on every push, on every record,
 and then on eighteen broken copies of the worked example to prove it can
 fail, one finding each.
 

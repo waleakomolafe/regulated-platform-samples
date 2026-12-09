@@ -12,7 +12,7 @@
   hours, is supposed to be linked from "the incident record". Nothing
   checked that such a record existed or held the link.
 - Decision: an incident record is a record of evidence, held to its
-  format by a gate in CI (`tools/check_incidents.py`). Every number in
+  format by a gate in CI ([incident-doctor](https://github.com/waleakomolafe/incident-doctor)). Every number in
   the impact carries the source it was read from. The timeline is in
   UTC, in order, sourced row by row, and starts before detection rather
   than at it. Severity is stated as a consequence — who could not do
