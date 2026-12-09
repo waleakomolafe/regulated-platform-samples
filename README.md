@@ -21,7 +21,7 @@ that never changes proves nothing about how it is maintained.
 | `pipeline/` | **v0.2** | the regulated-deploy template: approval via environments, OIDC federation, change evidence as artifacts — audited by its own structural gate |
 | `runbooks/` | **v0.3** | the template (verification-shaped) + a worked example — restore a deleted blob — validated by [runbook-doctor](https://github.com/waleakomolafe/runbook-doctor) |
 | `queries/` | **v0.5** | the evidence pack: KQL (Resource Graph, AzureActivity) and PromQL, each annotated with the control it evidences — gated by tools/check_queries.py (a decision without a query is an opinion) |
-| `incidents/` | **v0.6** | the postmortem as a record of evidence: the template + a worked example — gated by tools/check_incidents.py (a number without a source is a guess; an action without an owner, a date and a verifier is a wish) |
+| `incidents/` | **v0.6** | the postmortem as a record of evidence: the template + a worked example — validated by [incident-doctor](https://github.com/waleakomolafe/incident-doctor) (a number without a source is a guess; an action without an owner, a date and a verifier is a wish) |
 
 ## The financial-services framing
 
@@ -55,7 +55,9 @@ alerting from a spec),
 [pipeline-sentinel](https://github.com/waleakomolafe/pipeline-sentinel)
 (workflow auditing),
 [runbook-doctor](https://github.com/waleakomolafe/runbook-doctor) (runbook
-staleness gate).
+staleness gate),
+[incident-doctor](https://github.com/waleakomolafe/incident-doctor) (incident-record
+evidence gate).
 
 ## License
 

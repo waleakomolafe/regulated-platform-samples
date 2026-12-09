@@ -3,6 +3,19 @@
 All notable changes to this repository. The repository grows in tagged
 increments; this file is the map.
 
+## v0.6.1 — 2026-12-09
+
+- The incident gate moved out into its own tool,
+  [incident-doctor](https://github.com/waleakomolafe/incident-doctor) (v0.1.0),
+  the way runbook-doctor checks the runbooks. CI installs the tool at that
+  tag and runs `incident-doctor incidents/ --root .`; the local
+  `tools/check_incidents.py` is gone, so the rules have one home. The
+  eighteen broken copies stay here and the proof is unchanged: each must
+  fail for exactly one reason.
+- Why a patch and not a new artifact: nothing the repository teaches
+  changed. A tool repo feeds the samples lane as a dependency, and that
+  dependency is now real, as it already was for runbook-doctor.
+
 ## v0.6.0 — 2026-12-09
 
 - `incidents/`: the postmortem as a record of evidence — a template, a

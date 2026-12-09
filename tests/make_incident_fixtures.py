@@ -2,10 +2,10 @@
 """Regenerate tests/fixtures/incidents-broken from the worked example.
 
 Each fixture is the worked example with exactly one defect, so that each
-file must produce exactly one finding from tools/check_incidents.py. CI
-runs the gate on every fixture and checks both: it fails, and it fails for
-one reason. When the worked example changes, run this script and commit
-the result:
+file must produce exactly one finding from incident-doctor (its own
+repository, pinned at a tag in CI). CI runs the tool on every fixture and
+checks both: it fails, and it fails for one reason. When the worked example
+changes, run this script and commit the result:
 
     python tests/make_incident_fixtures.py
 """
