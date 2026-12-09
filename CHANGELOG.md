@@ -8,8 +8,8 @@ increments; this file is the map.
 - The incident gate moved out into its own tool,
   [incident-doctor](https://github.com/waleakomolafe/incident-doctor) (v0.1.0),
   the way runbook-doctor checks the runbooks. CI installs the tool at that
-  tag and runs `incident-doctor incidents/ --root .`; the local
-  `tools/check_incidents.py` is gone, so the rules have one home. The
+  tag and runs `incident-doctor incidents/ --root .`; the local copy
+  of the gate is gone, so the rules have one home. The
   eighteen broken copies stay here and the proof is unchanged: each must
   fail for exactly one reason.
 - Why a patch and not a new artifact: nothing the repository teaches
@@ -23,7 +23,8 @@ increments; this file is the map.
   illustrative, because the format is the deliverable and an invented
   incident must never read as a real one), and a README listing what the
   gate refuses and why.
-- `tools/check_incidents.py`: the gate. Eight header fields and four
+- The gate, kept at tools/check_incidents.py in this version: eight header
+  fields and four
   sections; severity as a consequence, not a label; the three times in
   order; every number in Impact under a source; a sourced, ordered, UTC
   timeline that starts before detection; at least two contributing
