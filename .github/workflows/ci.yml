@@ -16,12 +16,34 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
       - name: Format check (every module)
-        run: terraform -chdir=terraform/modules/secure-storage fmt -check -recursive
+        run: |
+          for m in terraform/modules/*/; do
+            terraform -chdir="$m" fmt -check -recursive
+          done
       - name: Validate (every module)
         run: |
-          cd terraform/modules/secure-storage
-          terraform init -backend=false -input=false
-          terraform validate
+          for m in terraform/modules/*/; do
+            (cd "$m" && terraform init -backend=false -input=false && terraform validate)
+          done
+
+  modules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Module gate
+        run: python tools/check_modules.py
+      - name: The gate must be able to fail
+        run: |
+          code=0
+          python tools/check_modules.py tests/fixtures/modules-broken || code=$?
+          if [ "$code" -ne 1 ]; then
+            echo "gate accepted the broken fixtures (exit $code) - a gate that cannot fail protects nothing"
+            exit 1
+          fi
+          echo "gate refused the 5 broken modules exactly as designed (exit 1)"
 
   markdown:
     runs-on: ubuntu-latest
