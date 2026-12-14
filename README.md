@@ -16,7 +16,7 @@ that never changes proves nothing about how it is maintained.
 
 | artifact | status | the control it demonstrates |
 |---|---|---|
-| `terraform/modules/secure-storage` | **v0.1** | governance carried inside the module: private-only, Entra-only auth, versioning, TLS floor, mandatory tags with validation |
+| `terraform/modules/` | **v0.7** | two modules: `secure-storage` (private-only, Entra-only auth, versioning, TLS floor, mandatory tags with validation) and `private-link` (the road: endpoint + DNS registration as one graph) — gated by tools/check_modules.py (a module with no validation is a module without opinions) |
 | `docs/decisions` | **v0.6** | six records in the fixed format — the reasoning auditors actually ask for — gated by tools/check_decisions.py (no record without a real Alternative) |
 | `pipeline/` | **v0.2** | the regulated-deploy template: approval via environments, OIDC federation, change evidence as artifacts — audited by its own structural gate |
 | `runbooks/` | **v0.3** | the template (verification-shaped) + a worked example — restore a deleted blob — validated by [runbook-doctor](https://github.com/waleakomolafe/runbook-doctor) |

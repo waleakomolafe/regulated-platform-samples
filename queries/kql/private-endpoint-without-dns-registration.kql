@@ -1,0 +1,15 @@
+// name: private-endpoint-without-dns-registration
+// evidences: DR-0007
+// cadence: weekly
+// source: Azure Resource Graph, management-group scope
+// hit: a private endpoint attached to storage with no DNS zone group -
+//   the half-built road DR-0007 forbids: the endpoint is healthy, the
+//   zone is healthy, and every consumer still resolves the public
+//   address and times out with nothing red on any console
+Resources
+| where type =~ "microsoft.network/privateendpoints"
+| where tostring(properties.privateLinkServiceConnections) contains "storageAccounts"
+| extend zoneGroups = parse_json(properties).privateDnsZoneGroups
+| where isnull(zoneGroups) or array_length(zoneGroups) == 0
+| project subscriptionId, resourceGroup, name
+| order by name asc

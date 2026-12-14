@@ -14,7 +14,7 @@ variable "resource_group_name" {
 }
 
 variable "location" {
-  description = "Azure region."
+  description = "Azure region for the account and its primary blob endpoint."
   type        = string
 }
 

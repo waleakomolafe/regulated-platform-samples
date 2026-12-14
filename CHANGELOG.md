@@ -3,6 +3,34 @@
 All notable changes to this repository. The repository grows in tagged
 increments; this file is the map.
 
+## v0.7.0 — 2026-12-14
+
+- `terraform/modules/private-link`: module #2, the road to the
+  private-only storage account — a private endpoint for the blob
+  subresource plus its private DNS zone group in ONE resource graph.
+  The module refuses an empty or wrong-shaped zone list, fixes the
+  subresource to blob, and checks that the account id and name agree
+  (a precondition whose first draft passed exactly the mismatch it
+  existed to catch — caught by reading it, before validate). The
+  private IP output is the number the restore runbook's verification
+  step holds the DNS answer against.
+- `docs/decisions/0007`: the road ships with the wall. The half-built
+  state — healthy endpoint, healthy zone, nobody home — is what the
+  decision forbids and the module cannot represent.
+- `queries/kql/private-endpoint-without-dns-registration.kql`: the
+  runtime side of DR-0007; the evidence pack now carries 8 queries
+  covering 5 of 7 decisions (2 declare Evidence: self).
+- `tools/check_modules.py`: the terraform lane gets its gate — whole
+  modules, real descriptions, at least one validation block, version
+  floors, and a README that names its reasoning. Its first run found
+  a real defect in v0.1's artifact (secure-storage's location
+  description was 13 chars) and was blind to the estate's own
+  reference style until taught both (`DR-0001` and
+  `docs/decisions/0001`).
+- CI: the terraform job now formats and validates EVERY module under
+  terraform/modules/, and a new `modules` job runs the gate then
+  proves it can fail on 5 broken fixture modules, one finding each.
+
 ## v0.6.1 — 2026-12-09
 
 - The incident gate moved out into its own tool,
