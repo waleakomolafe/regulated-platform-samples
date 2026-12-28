@@ -1,0 +1,14 @@
+// name: policy-exemption-without-expiry
+// evidences: DR-0008
+// cadence: weekly
+// source: Azure Resource Graph, management-group scope
+// hit: a policy exemption with no end date - the exemption issued
+//   under pressure, which is the one that never expires and quietly
+//   becomes permanent; the module refuses this shape at plan time and
+//   this query is what catches it when the plan was never in this repo
+Resources
+| where type =~ "microsoft.authorization/policyexemptions"
+| extend expiresOn = parse_json(properties).expiresOn
+| where isnull(expiresOn) or tostring(expiresOn) == ""
+| project subscriptionId, resourceGroup, name
+| order by name asc
