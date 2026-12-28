@@ -45,6 +45,25 @@ jobs:
           fi
           echo "gate refused the 5 broken modules exactly as designed (exit 1)"
 
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Policy floor gate
+        run: python tools/check_policy_floor.py
+      - name: The gate must be able to fail
+        run: |
+          code=0
+          python tools/check_policy_floor.py tests/fixtures/policy-broken || code=$?
+          if [ "$code" -ne 1 ]; then
+            echo "gate accepted the broken fixtures (exit $code) - a gate that cannot fail protects nothing"
+            exit 1
+          fi
+          echo "gate refused the 5 broken floors exactly as designed (exit 1)"
+
   markdown:
     runs-on: ubuntu-latest
     steps:

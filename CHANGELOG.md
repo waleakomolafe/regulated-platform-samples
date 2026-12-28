@@ -3,6 +3,30 @@
 All notable changes to this repository. The repository grows in tagged
 increments; this file is the map.
 
+## v0.8.0 — 2026-12-28
+
+- `terraform/modules/policy-floor`: the third layer. The modules
+  prevent at creation, the queries detect after the fact, and the floor
+  is the platform-wide refusal of what the estate already decided
+  against: the two storage built-ins (shared-key refusal, private-only)
+  at subscription scope, auditing first. Subscription and not
+  management-group because the provider's management-group assignment
+  cannot represent audit mode at all - no `enforcement_mode` argument
+  (the resource that has it was the lesson: the argument is `enforce`,
+  and its DEFAULT is true, refuse). A floor you cannot flip in code is
+  not your floor.
+- `docs/decisions/0008`: the floor is audit until someone signs.
+  Enforcement is one variable and one pull request; an exemption
+  without an end date is a policy nobody believed in.
+- `queries/kql/policy-exemption-without-expiry.kql`: evidence query
+  #9; the pack now covers 6 of 8 decisions (2 declare Evidence: self).
+- `tools/check_policy_floor.py`: assignments must name their DR and
+  the query that detects the same violation (cross-checked both
+  ways), definition ids must be built-in GUIDs, `enforce` must be
+  SET because the provider default is true, and every exemption
+  dies on schedule. Negative-tested: 5 broken floors, one finding
+  each; the gate's own comment anchor was the first thing it caught.
+
 ## v0.7.0 — 2026-12-14
 
 - `terraform/modules/private-link`: module #2, the road to the
